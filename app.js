@@ -6,7 +6,8 @@ const state={
 };
 
 const map=L.map('map',{
-  zoomControl:true,preferCanvas:true,rotate:true,touchRotate:true,rotateControl:false
+  zoomControl:true,preferCanvas:true,rotate:true,touchRotate:true,
+  rotateControl:false,pitchDrag:false
 });
 
 if(typeof map.setBearing==='function'){
