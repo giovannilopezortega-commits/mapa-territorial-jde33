@@ -200,7 +200,8 @@
 }
 
 
-/* ===== V2.2: crédito de autor visible en escritorio y móvil ===== */
+/* Crédito de autor */
+.mobile-author-credit{display:none}
 .author-credit{
   position:fixed;
   z-index:1300;
@@ -218,14 +219,14 @@
 }
 
 @media (max-width:900px){
-  .author-credit{
-    left:50%;
-    right:auto;
-    bottom:max(82px, calc(env(safe-area-inset-bottom) + 82px));
-    transform:translateX(-50%);
-    font-size:9px;
-    white-space:nowrap;
-    z-index:1260;
+  .author-credit{display:none}
+  .mobile-author-credit{
+    display:block;
+    margin-top:4px;
+    color:#5f6872;
+    font-size:11px;
+    line-height:1.2;
+    font-weight:600;
   }
 }
 
