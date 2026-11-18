@@ -14,7 +14,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3.2.0" />
 
 </head>
 <body>
@@ -175,6 +175,7 @@
         <li>Usa <strong>Cómo llegar a la sección</strong> o <strong>Cómo llegar a la manzana</strong> para abrir Google Maps.</li>
         <li>Presiona <strong>Mi ubicación</strong> para conocer automáticamente tu sección y manzana.</li>
         <li>En celular usa los botones flotantes de <strong>Ubicación, Buscar y Capas</strong>.</li>
+        <li>Gira el mapa con dos dedos. Toca la brújula para volver a orientar el mapa hacia el norte.</li>
       </ol>
       <p>También puedes tocar directamente una manzana visible en el mapa.</p>
       <p><a href="privacy.html" target="_blank" rel="noopener">Política de privacidad</a></p>
@@ -184,8 +185,9 @@
   <div class="author-credit" aria-label="Derechos de autor">© 2026 Giovanni López</div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet-rotate@0.6.2/dist/leaflet-rotate.js" integrity="sha384-AAtyl9JHQBqlnEErmUPpMUw8Jn8jnk9JO+Crbj5Kni3PWLGTkUWotBj9KQZ5cPIG" crossorigin="anonymous"></script>
   <script src="casillas.js?v=3.1.1"></script>
-  <script src="app.js?v=3.1.1"></script>
+  <script src="app.js?v=3.2.0"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

@@ -234,3 +234,30 @@
 .tabs{grid-template-columns:repeat(3,1fr)}
 .detail-panel dd{overflow-wrap:anywhere}
 @media(min-width:901px){.detail-panel{max-height:calc(100dvh - 220px);overflow:auto}}
+
+.map-compass{
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:50%;
+  background:white;
+  color:var(--magenta);
+  box-shadow:0 2px 6px #0003;
+  cursor:pointer;
+}
+.map-compass:hover{background:#f6f7f8}
+.map-compass:focus-visible{outline:2px solid var(--magenta);outline-offset:2px}
+.map-compass-needle{
+  display:block;
+  width:15px;
+  height:24px;
+  background:linear-gradient(to bottom,var(--magenta) 50%,#596571 50%);
+  clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%);
+}
+@media(max-width:900px){
+  .leaflet-left .map-compass-control{margin-left:14px}
+  .map-compass{width:44px;height:44px}
+}

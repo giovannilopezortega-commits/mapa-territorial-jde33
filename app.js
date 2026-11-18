@@ -5,7 +5,32 @@ const state={
   blockLayer:null,userMarker:null,userAccuracy:null,base:'osm'
 };
 
-const map=L.map('map',{zoomControl:true,preferCanvas:true});
+const map=L.map('map',{
+  zoomControl:true,preferCanvas:true,rotate:true,touchRotate:true,rotateControl:false
+});
+
+if(typeof map.setBearing==='function'){
+  const compass=L.control({position:'topleft'});
+  compass.onAdd=()=>{
+    const container=L.DomUtil.create('div','map-compass-control');
+    const button=L.DomUtil.create('button','map-compass',container);
+    button.type='button';
+    button.title='Volver al norte';
+    button.setAttribute('aria-label','Volver al norte');
+
+    const needle=L.DomUtil.create('span','map-compass-needle',button);
+    needle.setAttribute('aria-hidden','true');
+    const updateNeedle=()=>{needle.style.transform=`rotate(${map.getBearing()}deg)`};
+
+    L.DomEvent.disableClickPropagation(container);
+    L.DomEvent.disableScrollPropagation(container);
+    button.addEventListener('click',()=>map.setBearing(0));
+    map.on('rotate',updateNeedle);
+    updateNeedle();
+    return container;
+  };
+  compass.addTo(map);
+}
 const bases={
   osm:L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,attribution:'© OpenStreetMap'}),
   satellite:L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:20,attribution:'Tiles © Esri'})
