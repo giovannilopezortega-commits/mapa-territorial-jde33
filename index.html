@@ -14,7 +14,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=3.2.1" />
+  <link rel="stylesheet" href="styles.css?v=3.3.0" />
 
 </head>
 <body>
@@ -49,6 +49,7 @@
         <button class="tab active" data-tab="buscar">Buscar</button>
         <button class="tab" data-tab="casillas">Casillas</button>
         <button class="tab" data-tab="capas">Capas</button>
+        <button class="tab" data-tab="ares-zores">ARE y ZORE</button>
       </div>
 
       <section id="tab-buscar" class="tab-pane active">
@@ -93,6 +94,23 @@
         <p class="note">Fuente: UC 2026. Los puntos están identificados por sección; el archivo no distingue básica o contigua.</p>
       </section>
 
+      <section id="tab-ares-zores" class="tab-pane">
+        <h3>ARE y ZORE</h3>
+        <p id="territoryStatus" class="note" role="status">Cargando propuesta…</p>
+        <label for="territoryView">Trazos visibles</label>
+        <select id="territoryView" disabled>
+          <option value="zores">ZORE</option>
+          <option value="ares">ARE</option>
+        </select>
+        <label for="territoryZone">ZORE</label>
+        <select id="territoryZone" disabled><option value="">Todas las ZORE</option></select>
+        <label for="territoryArea">ARE</label>
+        <select id="territoryArea" disabled><option value="">Todas las ARE</option></select>
+        <button id="btnTerritoryFind" type="button" class="primary" disabled>Localizar en el mapa</button>
+        <div id="territoryInfo" class="territory-info" aria-live="polite" hidden></div>
+        <p class="note territory-legend"><span aria-hidden="true"></span> Contorno discontinuo: sección compartida con fracciones por delimitar.</p>
+      </section>
+
       <section id="tab-capas" class="tab-pane">
         <h3>Capas visibles</h3>
         <label class="check"><input id="layerDistrict" type="checkbox" checked> <span>Distrito 33</span></label>
@@ -114,7 +132,7 @@
     <section class="map-wrap">
       <div id="map"></div>
       <div id="statusPill" class="status-pill">Selecciona una sección o una manzana</div>
-      <div id="mobileHint" class="mobile-hint">Usa Buscar o Ubicación</div>
+      <div id="mobileHint" class="mobile-hint">Usa Buscar, Ubicación o ARE y ZORE</div>
 
       <nav id="mobileNav" class="mobile-bottom-nav" aria-label="Herramientas de campo">
         <button id="fabLocate" class="mobile-nav-btn accent" type="button" aria-label="Mi ubicación">
@@ -125,6 +143,9 @@
         </button>
         <button id="fabLayers" class="mobile-nav-btn" type="button" aria-label="Capas del mapa">
           <span class="mobile-nav-icon">▱</span><span>Capas</span>
+        </button>
+        <button id="fabTerritory" class="mobile-nav-btn" type="button" aria-label="Abrir ARE y ZORE">
+          <span class="mobile-nav-icon" aria-hidden="true">▦</span><span>ARE y ZORE</span>
         </button>
       </nav>
 
@@ -174,7 +195,7 @@
         <li>Presiona <strong>Localizar en el mapa</strong>.</li>
         <li>Usa <strong>Cómo llegar a la sección</strong> o <strong>Cómo llegar a la manzana</strong> para abrir Google Maps.</li>
         <li>Presiona <strong>Mi ubicación</strong> para conocer automáticamente tu sección y manzana.</li>
-        <li>En celular usa los botones flotantes de <strong>Ubicación, Buscar y Capas</strong>.</li>
+        <li>En <strong>ARE y ZORE</strong>, selecciona una zona o un área para consultar la propuesta y ubicarla en el mapa.</li>
         <li>Gira el mapa con dos dedos. Toca la brújula para volver a orientar el mapa hacia el norte.</li>
       </ol>
       <p>También puedes tocar directamente una manzana visible en el mapa.</p>
@@ -187,7 +208,8 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet-rotate@0.6.2/dist/leaflet-rotate.js" integrity="sha384-AAtyl9JHQBqlnEErmUPpMUw8Jn8jnk9JO+Crbj5Kni3PWLGTkUWotBj9KQZ5cPIG" crossorigin="anonymous"></script>
   <script src="casillas.js?v=3.1.1"></script>
-  <script src="app.js?v=3.2.1"></script>
+  <script src="app.js?v=3.3.0"></script>
+  <script src="ares-zores.js?v=3.3.0"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -199,3 +221,4 @@
   </script>
 </body>
 </html>
+

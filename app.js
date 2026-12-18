@@ -342,11 +342,15 @@ $('fabLocate').addEventListener('click',locateMe);
 $('closeLocationCard').addEventListener('click',()=>$('locationCard').classList.add('hidden'));
 
 function hideMobileHint(){ const h=$('mobileHint'); if(h) h.classList.add('hidden'); }
+function activateSidebarTab(tab){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));
+  document.querySelectorAll('.tab-pane').forEach(x=>x.classList.toggle('active',x.id===`tab-${tab}`));
+  sidebar.dispatchEvent(new CustomEvent('territorial:tab', {detail:tab}));
+}
 function openSidebar(tab='buscar'){
   hideMobileHint();
   $('detailPanel').classList.add('hidden');
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));
-  document.querySelectorAll('.tab-pane').forEach(x=>x.classList.toggle('active',x.id===`tab-${tab}`));
+  activateSidebarTab(tab);
   sidebar.classList.add('open');
 }
 function closeSidebar(){sidebar.classList.remove('open')}
@@ -354,11 +358,7 @@ $('fabSearch').addEventListener('click',()=>openSidebar('buscar'));
 $('fabLayers').addEventListener('click',()=>openSidebar('capas'));
 $('btnCloseSidebar').addEventListener('click',closeSidebar);
 
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
-  document.querySelectorAll('.tab-pane').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');$(`tab-${b.dataset.tab}`).classList.add('active');
-}));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>activateSidebarTab(b.dataset.tab)));
 
 $('layerDistrict').addEventListener('change',e=>e.target.checked?districtGroup.addTo(map):map.removeLayer(districtGroup));
 $('layerSections').addEventListener('change',e=>e.target.checked?sectionGroup.addTo(map):map.removeLayer(sectionGroup));
@@ -380,7 +380,7 @@ function updateLabelVisibility(){
 }
 map.on('zoomend',updateLabelVisibility);
 
-init();
+const cartographyReady=init();
 initCasillas();
 
 
@@ -506,3 +506,4 @@ $('casillaSelect').addEventListener('change',()=>{
 });
 $('btnCasillaLocate').addEventListener('click',locateSelectedCasilla);
 $('layerCasillas').addEventListener('change',e=>e.target.checked?casillaGroup.addTo(map):map.removeLayer(casillaGroup));
+

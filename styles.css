@@ -109,7 +109,8 @@
     bottom:max(12px, env(safe-area-inset-bottom));
     transform:translateX(-50%);
     display:grid!important;
-    grid-template-columns:repeat(3,84px);
+    width:min(340px,calc(100vw - 20px));
+    grid-template-columns:repeat(4,minmax(0,1fr));
     gap:6px;
     padding:7px;
     background:#fff;
@@ -231,7 +232,7 @@
 }
 
 /* Independent polling-location search */
-.tabs{grid-template-columns:repeat(3,1fr)}
+.tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs .tab{padding:10px 3px;line-height:1.2}
 .detail-panel dd{overflow-wrap:anywhere}
 @media(min-width:901px){.detail-panel{max-height:calc(100dvh - 220px);overflow:auto}}
 
@@ -261,3 +262,14 @@
   .leaflet-left .map-compass-control{margin-left:14px}
   .map-compass{width:44px;height:44px}
 }
+
+
+
+.territory-info{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f8f5f7}
+.territory-info p,.territory-popup p{margin:.35rem 0}
+.territory-legend{display:flex;align-items:flex-start;gap:8px}
+.territory-legend span{display:inline-block;flex:0 0 21px;margin-top:.37rem;border-top:3px dashed #743167}
+.territory-map .leaflet-tooltip.section-label,.territory-map .leaflet-tooltip.block-label{display:none}
+.leaflet-tooltip.territory-label{background:#fff;border:0;border-radius:5px;font-weight:800;color:#382036}
+.leaflet-tooltip.territory-label:before{display:none}
+.territory-popup button{display:block;margin:6px 0;padding:5px 8px;border:1px solid var(--magenta);border-radius:6px;background:white;color:var(--magenta);font:inherit;cursor:pointer}
