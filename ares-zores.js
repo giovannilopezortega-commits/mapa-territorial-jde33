@@ -51,9 +51,18 @@
     areaSelect.value = Array.from(areaSelect.options).some(o => o.value === wanted) ? wanted : '';
   }
 
-  function draw(geometry, style, label, popup) {
+  function draw(geometry, style, label, popup, permanent = false) {
     const shape = L.geoJSON(feature(geometry), {pane:'areZorePane', style});
-    if (label) shape.bindTooltip(label, {direction:'center', permanent:false, className:'territory-label'});
+    if (label) {
+      if (permanent) {
+        shape.eachLayer(layer => layer.bindTooltip(label, {
+          direction:'center', permanent:true, interactive:false, opacity:1,
+          className:'territory-label territory-are-number'
+        }));
+      } else {
+        shape.bindTooltip(label, {direction:'center', permanent:false, className:'territory-label'});
+      }
+    }
     if (popup) shape.bindPopup(popup, {maxWidth:290});
     return shape.addTo(group);
   }
@@ -80,10 +89,10 @@
     const shape = area.geometria || sections.get(full[0].seccion);
     draw(shape, {
       color:paint, fillColor:paint, fillOpacity:highlighted ? .32 : .10, weight:highlighted ? 4 : 1.7
-    }, area.id, popupFor(area.id, areaLines(area)));
+    }, area.id.replace('ARE-', ''), popupFor(area.id, areaLines(area)), true);
   }
 
-  function drawShared(section, parts, selected) {
+  function drawShared(section, parts, selected, visibleAreaIds, showAreas) {
     const popup = popupFor(`Sección ${section} compartida`, [
       'El contorno corresponde a la sección completa. La VRFE debe delimitar las fracciones por manzana o localidad.'
     ]);
@@ -99,10 +108,12 @@
       });
       popup.appendChild(button);
     }
+    const numbers = parts.filter(p => visibleAreaIds.has(p.area))
+      .map(p => p.area.replace('ARE-', '')).join(' / ');
     draw(sections.get(section), {
       color:'#743167', dashArray:'7 5', fillColor:'#a46091',
       fillOpacity:selected ? .21 : .07, weight:selected ? 3.5 : 2
-    }, `${section} · Fracciones por delimitar`, popup);
+    }, showAreas ? numbers : `${section} · Fracciones por delimitar`, popup, showAreas);
   }
 
   function refresh(fit = false) {
@@ -125,7 +136,7 @@
     }
     const visibleAreaIds = new Set(visibleAreas.map(area => area.id));
     for (const [section, parts] of Object.entries(data.compartidas)) {
-      if (parts.some(p => visibleAreaIds.has(p.area))) drawShared(section, parts, Boolean(selectedArea));
+      if (parts.some(p => visibleAreaIds.has(p.area))) drawShared(section, parts, Boolean(selectedArea), visibleAreaIds, showAreas);
     }
 
     if (selectedArea) {
