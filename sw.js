@@ -1,12 +1,12 @@
-const CACHE_NAME='mapa-jde33-v3.3.0';
+const CACHE_NAME='mapa-jde33-v3.3.1';
 const APP_SHELL=[
   './',
   './index.html',
-  './styles.css?v=3.3.0',
+  './styles.css?v=3.3.1',
   './app.js',
   './app.js?v=3.3.0',
   './casillas.js?v=3.1.1',
-  './ares-zores.js?v=3.3.0',
+  './ares-zores.js?v=3.3.1',
   './data/ares-zores.json',
   './data/casillas.geojson',
   './manifest.json',
