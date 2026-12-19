@@ -273,3 +273,5 @@
 .leaflet-tooltip.territory-label{background:#fff;border:0;border-radius:5px;font-weight:800;color:#382036}
 .leaflet-tooltip.territory-label:before{display:none}
 .territory-popup button{display:block;margin:6px 0;padding:5px 8px;border:1px solid var(--magenta);border-radius:6px;background:white;color:var(--magenta);font:inherit;cursor:pointer}
+
+.leaflet-tooltip.territory-are-number{padding:1px 4px;border:1px solid #382036;border-radius:4px;font-size:11px;line-height:1.2;white-space:nowrap;box-shadow:0 1px 3px #0003;pointer-events:none}
